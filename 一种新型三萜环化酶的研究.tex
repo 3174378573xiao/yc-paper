@@ -1,0 +1,597 @@
+\documentclass{ctexart}
+
+% 页面边距
+\usepackage[margin=1in]{geometry}
+
+% 基础宏包=========================
+\usepackage{float,amsmath,amssymb,booktabs,enumitem,verbatim,multirow,graphicx}
+\usepackage{titlesec}
+\usepackage{endnotes} % 尾注支持
+
+% 图表支持=========================
+\usepackage{graphicx}    % 插图必备
+\usepackage{subcaption}  % 多张子图并排（可选，实验流程图、电泳图常用）
+% 可选：统一图片文件夹路径（推荐！）
+\graphicspath{{img/}} 
+
+%标题格式 ==========
+\titleformat{\section}{\heiti\Large}{\thesection\quad}{0em}{}
+\titleformat{\subsection}{\heiti\large}{\thesubsection\quad}{0em}{}
+\titleformat{\subsubsection}{\heiti}{\thesubsubsection\quad}{0em}{}
+
+% ========== 物理单位快捷命令 ==========
+\newcommand{\uL}{\,\mu\mathrm{L}}
+\newcommand{\ug}{\,\mu\mathrm{g}}
+\newcommand{\uM}{\,\mu\mathrm{mol\cdot L^{-1}}}
+\newcommand{\nguL}{\,\mathrm{ng\cdot\mu L^{-1}}}
+\newcommand{\degC}{\,\mathrm{^\circ C}}
+
+% hyperref 必须放在所有宏包最后
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+% 目录深度
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\begin{document}
+
+% 标题与作者信息
+\title{一种新型三萜环化酶的研究}
+\author{肖博文 \quad 叶芷宁\quad 丁杰豪 \\
+暨南大学中药及天然药物科普基地
+}
+\date{}
+\maketitle
+
+% 摘要
+\begin{abstract}
+
+\end{abstract}
+
+% 关键词
+\textbf{关键词：}三萜环化酶；基因组挖掘；米曲霉；异源表达；天然产物
+
+% 目录
+\tableofcontents
+\newpage
+
+% 1 绪论
+\section{绪论}
+\subsection{三萜类化合物的重要性}
+三萜是由6分子异戊二烯单元聚合形成的$\mathrm{C}_{30}$次生代谢产物，广泛存在于陆生药用植物、海洋真菌、红树林内生微生物中，兼具生理防御功能与极高药用开发价值\cite{邱声祥2019三萜}。
+
+从生物内源功能来看，三萜是细胞膜甾醇骨架核心组分，可调控膜流动性、介导胞内信号通路；对于真菌、红树林内生曲霉等微生物，三萜类次级代谢产物是核心化感防御物质，能够抑制致病细菌、植物病原真菌增殖，部分混源三萜还具备驱虫、抗附着活性，保障宿主微生态稳态。
+
+医药领域中，三萜及皂苷是传统中药与海洋天然产物的核心药效分子：人参达玛烷型皂苷、甘草齐墩果酸、白桦脂酸拥有抗炎、保肝、降糖、广谱抗肿瘤活性；葫芦素类三萜可阻滞多种肿瘤细胞周期；红树林来源曲霉次级代谢产物中分离得到的喹啉酮、混源三萜衍生物具备抗水产致病菌、农业真菌病害活性，具备绿色农药先导开发潜力\cite{罗寒2017红树林}。此外，三萜衍生物还可用于降脂、抗病毒、神经保护药物研发，同时作为天然抗氧化剂、植物源杀虫剂应用于日化与农业行业，应用场景广阔。
+
+\subsection{三萜环化是三萜骨架多样性的核心限速步骤}
+三萜完整生物合成通路分为异戊二烯前体合成、鲨烯链延伸、环化构核、后修饰氧化/糖基化四大阶段，氧化鲨烯环化酶（OSC，三萜环化酶）是决定三萜碳环母核类型、造就天然产物结构多样性的关键限速酶\cite{张立新2020OSC}。
+
+生物体经由MVA/MEP途径生成IPP、DMAPP异戊二烯单元，逐步缩合得到FPP，两分子FPP偶联生成线性鲨烯，再经单加氧酶氧化得到2,3-氧化鲨烯；线性底物本身无环状结构，仅能在OSC催化下发生质子启动、多级碳正离子重排环化。不同OSC蛋白底物结合口袋空间结构存在显著差异，环化终止位点、碳骨架重排路径完全不同，可分别催化生成达玛烷、齐墩果烷、羽扇豆烷、葫芦烷、混源萜等数十种完全不同母核；母核再经细胞色素P450、糖基转移酶后修饰，衍生上万种结构差异化三萜天然产物。依托基因组挖掘技术大量微生物沉默萜类基因簇被证实，多种新型OSC亚型不断被挖掘，为新型三萜骨架开发提供基础。若无特异性三萜环化酶催化，无法形成环状三萜骨架，因此该类酶是天然产物结构多样性的根本来源。
+
+\subsection{现有三萜获取方式与瓶颈，基因组挖掘的解决方案}
+\subsubsection{传统获取手段的局限}
+\begin{enumerate}
+    \item 植物直接提取法
+    多数药用三萜在植株体内含量极低，人参、甘草等药用植物生长周期漫长，野生种质过度采挖会破坏生态；红树林等特殊生境微生物样本采集难度大，发酵产物微量。传统提取分离流程繁琐、产物收率低下，产量受季节、种植/培养环境约束，难以持续供给工业化、临床研发需求。
+    \item 化学全合成法
+    三萜多为多手性多环立体结构，化学合成路线步骤冗长，立体选择性难以精准控制，易产生外消旋杂质；合成原料昂贵、反应能耗高，伴随大量有机废液污染，整体收率极低，无法规模化制备高活性三萜先导物。
+    \item 植物基因工程改良
+    转基因改造药用植物提升三萜积累量，但植物内源代谢网络复杂、生长周期长，目标产物提升幅度有限，后续分离纯化成本高昂，产业化落地难度大。
+\end{enumerate}
+
+\subsubsection{基因组挖掘与微生物异源合成的优势}
+传统活性筛选依赖菌株发酵分离，大量微生物次级代谢沉默基因簇无法在常规培养条件下表达，天然产物发掘效率极低；\cite{杨谦2021基因组挖掘}而基因组挖掘技术依托高通量测序与生物信息工具（antiSMASH、MIBiG等），可直接从微生物基因组中预测萜类、生物碱、聚酮类生物合成基因簇，定向挖掘新型环化酶、修饰酶基因，大幅降低重复分离已知化合物概率，是新型天然产物发掘核心技术。
+
+以米曲霉、酿酒酵母等安全模式微生物为底盘细胞，将基因组挖掘获得的新型三萜环化酶基因重构完整合成通路，可控发酵生产目标三萜。微生物增殖速度快、培养周期短，发酵工艺可标准化绿色生产，摆脱对珍稀药用植物、特殊海洋红树林资源依赖；近十年FDA获批多款天然/半合成药物均依托微生物生物合成途径解析与异源表达技术实现量产，印证该路线可行性与产业化潜力。当前已有研究在酵母中实现人参皂苷、$\beta$-香树素三萜从头合成，发酵产量具备放大生产条件\cite{李刚2022米曲霉}。
+
+\subsection{本研究意义}
+现有萜类基因组挖掘多集中于陆生放线菌、药用植物，红树林内生曲霉等特殊生境真菌的OSC环化酶资源开发较少，大量沉默三萜合成基因簇未被激活。本文以红树林来源曲霉菌株基因组为挖掘对象，筛选并克隆一种新型三萜环化酶基因，构建米曲霉异源表达工程菌株，系统完成载体构建、原生质体转化、发酵产物表征，可为新型三萜天然产物发掘、绿色微生物细胞工厂开发提供酶元件与实验支撑。
+
+% 2 材料与方法
+\section{材料与方法}
+\subsection{材料}
+\subsubsection{菌株与载体}
+本研究构建含新型三萜环化酶基因的米曲霉转染菌株，以pUC19衍生质粒为骨架载体，将三萜合成沉默基因导入野生米曲霉NSAR1（精氨酸营养缺陷型），获得目标菌株。$\mathrm{DH5\alpha}$大肠杆菌感受态细胞为本实验室保存。
+
+\subsubsection{培养基}
+实验统一使用 RO 纯水配制所有培养基，配制完成后 $121\degC$ 高压蒸汽灭菌 $30\,\mathrm{min}$，冷却至室温备用，分为两种专用培养基：
+
+\begin{enumerate}
+    \item DPY培养基
+    \par 使用 RO 纯水溶解，溶解后无需调节 pH，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用。
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{lc}
+            \toprule
+            组分 & 浓度 \\
+            \midrule
+            糊精 & $20\,\mathrm{g\cdot L^{-1}}$ \\
+            多聚蛋白胨 & $10\,\mathrm{g\cdot L^{-1}}$ \\
+            酵母提取物 & $5\,\mathrm{g\cdot L^{-1}}$ \\
+            七水硫酸镁 & $0.5\,\mathrm{g\cdot L^{-1}}$ \\
+            磷酸二氢钾 & $5\,\mathrm{g\cdot L^{-1}}$ \\
+            \bottomrule
+        \end{tabular}
+        \caption{DPY培养基配方}
+    \end{table}
+
+    \item CD-starch 发酵培养基
+    \par 使用 RO 纯水溶解，溶解后用盐酸或氢氧化钠溶液调节 pH 至 $5.5$，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用。
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{lc}
+            \toprule
+            组分 & 浓度 \\
+            \midrule
+            硝酸钠 & $3\,\mathrm{g\cdot L^{-1}}$ \\
+            氯化钾 & $2\,\mathrm{g\cdot L^{-1}}$ \\
+            多聚蛋白胨 & $10\,\mathrm{g\cdot L^{-1}}$ \\
+            七水硫酸镁 & $0.5\,\mathrm{g\cdot L^{-1}}$ \\
+            磷酸二氢钾 & $1\,\mathrm{g\cdot L^{-1}}$ \\
+            七水硫酸亚铁 & $0.01\,\mathrm{g\cdot L^{-1}}$ \\
+            淀粉 & $20\,\mathrm{g\cdot L^{-1}}$ \\
+            尿嘧啶 & $2\,\mathrm{g\cdot L^{-1}}$ \\
+            腺嘌呤 & $0.1\,\mathrm{g\cdot L^{-1}}$ \\
+            \bottomrule
+        \end{tabular}
+        \caption{CD-starch 发酵培养基配方}
+    \end{table}
+\end{enumerate}
+
+\subsubsection{试剂}
+分子生物学级dNTP混合物、琼脂糖Agarose、溴化乙锭（EB）、50×TAE电泳缓冲液、DNA分子量Marker、质粒小提试剂盒、DNA胶回收试剂盒、无水乙醇、乙酸乙酯、甲醇、正己烷、石油醚、无水硫酸钠、硅胶（100~200目），实验用水均为RO反渗透纯水。
+
+\subsubsection{酶制剂}
+Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR I、BamH I）、Exnase II同源重组酶、Yatalase复合细胞壁降解酶、RNase A核糖核酸酶。
+
+\subsection{质粒构建}
+\subsubsection{基因扩增}
+\begin{enumerate}
+
+    \item 目标基因片段PCR扩增
+    \begin{enumerate}
+        \item 操作目的
+        \par 本实验构建的质粒包含载体和目标基因片段（即三萜环化酶基因）。本次PCR扩增的目的就是以携带新型三萜环化酶基因的模板DNA为原料，扩增获得大量完整目的基因片段。
+        
+        \item PCR反应原理
+        \par PCR 分为变性、退火、延伸三个核心阶段：高温 $98\degC$ 使 DNA 双链氢键断裂解旋为单链；降温至引物 $\mathrm{Tm}$ 值附近，上下游引物依靠碱基互补配对特异性结合模板两端；$72\degC$ 下高保真 DNA 聚合酶以 dNTP 为原料，沿 $5'\to3'$ 方向合成新 DNA 链。经 $30$ 轮循环实现目的片段指数级扩增，终延伸补齐末端单链，低温 $4\degC$ 保存防止 DNA 降解。
+        
+        \item 操作步骤
+            \begin{enumerate}
+                \item 配置PCR反应体系
+                \begin{table}[H]
+                \centering
+                    \begin{tabular}{l l l}
+                    \toprule
+                    反应体系组分 & 体积 & 终浓度 \\
+                    \midrule
+                    2 × Phanta Flash master MIX & $25\uL$ & $1\times$ \\
+                    $10\uM$ primer-F & $2\uL$ & $0.4\uM$ \\
+                    $10\uM$ primer-R & $2\uL$ & $0.4\uM$ \\
+                    template DNA（$100\sim500\nguL$） & $1\uL$ & $2\sim50\nguL$ \\
+                    $\mathrm{dH_2O}$ & $20\uL$ & — \\
+                    总体积 & $50\uL$ & — \\
+                    \bottomrule
+                    \end{tabular}
+                \caption{PCR反应体系配制}
+                \end{table}
+
+                \item 设定PCR反应程序
+                \begin{table}[H]
+                    \centering
+                    \begin{tabular}{l l r}
+                        \toprule
+                        温度 & 时间 & 循环设置 \\
+                        \midrule
+                        $98\degC$ & $30\,\mathrm{sec}$ & $1$ cycle \\
+                        $98\degC$ & $10\,\mathrm{sec}$ & \\
+                        $\mathrm{Tm}\degC$ & $10\,\mathrm{sec}$ & \\
+                        $72\degC$ & $2.5\,\mathrm{min}$ & $\xrightarrow{\quad} 30$ cycle \\
+                        $72\degC$ & $2\,\mathrm{min}$ & $1$ cycle \\
+                        $4\degC$ & $\infty$ & — \\
+                        \bottomrule
+                    \end{tabular}
+                    \caption{PCR扩增程序}
+                \end{table}
+            \end{enumerate}
+    \end{enumerate}
+        
+    \item DNA琼脂糖凝胶电泳
+    \begin{enumerate}
+        \item 操作目的
+        \par PCR产物除了指数增长的目标基因片段，还有线性增长的反应中间产物片段。这里利用琼脂糖凝胶电泳将不同长度的DNA分离，进而得到较为纯净的目标基因片段。
+        
+        \item 琼脂糖凝胶电泳原理
+        \par DNA 中的磷酸基团携带负电荷，在外加电场作用下由电泳槽负极向正极迁移；琼脂糖凝胶凝固后形成多孔网状结构，DNA片段迁移阻力与分子量成反比，而由于单位分子量DNA所含负电荷相等，所受牵引力相等。因此DNA的迁移速率与分子量（即长度）成反比，电泳结束后长度越小的DNA片段越接近正极。又因为EB（溴化乙锭）核酸染料可嵌入 DNA 双链，借助紫外光源下可显影观察条带，直观区分目标DNA片段与杂链DNA。
+
+        \item 操作步骤
+        \begin{enumerate}
+            \item 配制琼脂糖凝胶
+            \par 称取 $1\,\mathrm{g}$ 的Agarose，放于标有未加EB标签的 $500\,\mathrm{mL}$ 的锥形瓶中，加入 $100\,\mathrm{mL}$ 的 $1\times\mathrm{TAE}$ 缓冲液，用保鲜膜封口，用牙签将保鲜膜戳几个孔，在微波炉里加热，直至将琼脂完全溶解。待温度降至 $60\degC$ 时，将凝胶液倒入标有加EB标签的 $250\,\mathrm{mL}$ 的锥形瓶中，加入 $5\uL$ $1\,\mu\mathrm{g\cdot mL^{-1}}$ 的EB，混合均匀后倒入制胶板中，大约 $30\sim40\,\mathrm{min}$ 后凝固可使用。
+            
+            \item 凝胶上样
+            \par 垂直拔出凝固凝胶中的梳子，将凝胶平稳放入电泳槽，向槽内倒入 $1\times\mathrm{TAE}$ 缓冲液，液面完全没过凝胶表面；取 $5\uL$ DNA Marker 加入第一个加样孔作为分子量参照，再取 $5\uL$ PCR 产物与 $1\uL$ $6\times$ 上样缓冲液充分混匀，依次加入其余加样孔。
+            
+            \item 通电电泳
+            \par 保证加样孔位于电泳槽负极一侧，接通电源，设置恒定电压 $120\,\mathrm{V}$，电泳 $25$–$30\,\mathrm{min}$。
+            
+            \item 成像观察
+            \par 取出电泳完成的凝胶，放置在凝胶成像系统紫外透射平台，开启紫外光源拍摄凝胶图谱，对照 DNA Marker，确认目标条带的位置、大小与纯度，标记目标条带区域用于后续切胶回收。
+        \end{enumerate}
+    \end{enumerate}
+
+    \item DNA 凝胶回收纯化
+    \begin{enumerate}
+        \item 操作目的
+        \par 电泳后切取得到的琼脂糖凝胶上目标 DNA 条带上仍含有 PCR 反应残留的引物、聚合酶、杂核酸、缓冲盐等杂质。为得到高纯度完整目的基因片段，防止各类杂质干扰后续同源重组连接反应，需要进行DNA 凝胶回收纯化。
+        
+        \item 回收原理
+        \par Buffer B2 在 $50\degC$ 条件下溶解琼脂糖凝胶；高盐环境下 DNA 会特异性吸附在硅胶柱膜上，蛋白、多糖、小分子杂质随废液流出；洗涤液可洗脱柱膜附着盐分与残留杂质；低盐无菌水洗脱液破坏 DNA 与硅胶之间的吸附作用，最终得到纯化 DNA。
+        
+        \item 操作步骤
+        \begin{enumerate}
+            \item 在凝胶成像仪紫外显影条件下，切下含目标条带的凝胶块转移至 $1.5\,\mathrm{mL}$ 离心管中，加入胶块溶解液Buffer B2，置于 $50\degC$ 恒温金属浴中孵育 $5\,\mathrm{min}$，期间颠倒混匀离心管至凝胶完全溶解。
+            
+            \item 将溶胶液转移至Spin Column吸附柱，室温 $8000\,\mathrm{g}$ 离心 $30\,\mathrm{sec}$，弃废液。将剩余溶胶液加入吸附柱，重复上个步骤。
+            
+            \item 向吸附柱中加入 $500\uL$ 洗涤液，$9000\,\mathrm{g}$ 离心 $30\,\mathrm{sec}$ 弃液，重复洗涤操作1次。
+            
+            \item 开盖后 $10000\,\mathrm{g}$ 空管离心 $1\,\mathrm{min}$，去除残留滤液。
+            
+            \item 将吸附柱转移至新离心管，向膜中央滴加 $30\uL$ 无菌洗脱液，室温静置 $1\,\mathrm{min}$ 后，$10000\,\mathrm{g}$ 离心 $1\,\mathrm{min}$ 洗脱DNA，产物于 $-20\degC$ 避光保存，备用。
+        \end{enumerate}
+    \end{enumerate}
+    
+\end{enumerate}
+
+\subsubsection{连接转化}
+\begin{enumerate}
+    \item 质粒线性化
+    \begin{enumerate}
+        \item 操作目的
+        \par 基因扩增后要将目标基因片段插入质粒中，然而环状原始质粒无法直接与目的片段发生同源重组，需通过限制性内切酶双酶切使质粒线性化；最后利用电泳分离完整线性质粒与未切开的环状质粒，再经胶回收去除酶、缓冲盐、短片段杂质，获得高纯度线性载体。
+        
+        \item 酶切原理
+        \par 限制性内切酶可特异性识别质粒多克隆位点的回文序列，水解 DNA 磷酸二酯键，使质粒线性化；采用双酶切会生成两种不同互补黏性末端，既能防止载体自身环化，又能实现目的基因定向插入，避免反向连接。
+        
+        \item 操作步骤
+        \begin{enumerate}
+            \item 配制酶切反应体系
+            \begin{table}[H]
+            \centering
+                \begin{tabular}{l l}
+                \toprule
+                酶切反应组分 & 使用体积 \\
+                \midrule
+                10 × FD buffer & $3\uL$ \\
+                限制性内切酶 A & $3\uL$ \\
+                限制性内切酶 B & $3\uL$ \\
+                质粒 & $X\uL$（含质粒 $3\ug$） \\
+                $\mathrm{dH_2O}$ & $Y\uL$ \\
+                \bottomrule
+                总体积 & $30\uL$ \\
+            \end{tabular}
+            \caption{载体质粒双酶切反应体系}
+            \end{table}
+
+            \item 将体系置于 $37\degC$ 反应 $2\,\mathrm{h}$
+            \item 利用 $1\%$ 琼脂糖凝胶回收线性化质粒（具体步骤见基因扩增，这里不做赘述）
+        \end{enumerate}
+    \end{enumerate}
+    
+    \item 同源重组连接
+    \begin{enumerate}
+        \item 操作目的
+        \par 利用 Exnase II 同源重组酶实现线性化载体与纯化三萜环化酶目标DNA片段的无缝定向拼接，构建重组质粒；同源重组可大幅降低载体自连概率，减少空载假阳性，为后续转化提供完整重组 DNA 模板。
+
+        \item 连接原理
+        \par 由于引物中包含质粒酶切位点附近的碱基序列，因此PCR所得目标基因片段与目的基因两端带有同源重叠序列，Exnase II 可识别同源区域并产生互补单链，片段间退火配对后重新形成磷酸二酯键完成连接，DNA 链缺口可在宿主细胞内自行修复，实现无多余酶切位点的无缝克隆。
+
+        \item 操作步骤
+        \begin{enumerate}
+            \item 配置反应体系
+            \begin{table}[H]
+            \centering
+            \begin{tabular}{l l}
+                \toprule
+                反应组分 & 使用体积 \\
+                \midrule
+                5 × CE II Buffer & $1\uL$ \\
+                Exnase II（同源重组酶） & $0.5\uL$ \\
+                线性化质粒 & $1\uL$ \\
+                三萜环化酶DNA目的片段 & $1\uL$ \\
+                $\mathrm{dH_2O}$ & $1.5\uL$ \\
+                总体积 & $5\uL$ \\
+                \bottomrule
+            \end{tabular}
+            \caption{同源重组连接反应体系}
+            \end{table}
+
+            \item 将体系置于 $37\degC$ 反应 $0.5\,\mathrm{h}$
+        \end{enumerate}
+    \end{enumerate}
+        
+    \item 感受态细胞转化
+    \begin{enumerate}
+        \item 操作目的
+        \par 将体外构建的重组质粒导入$\mathrm{DH5}\alpha$大肠杆菌感受态细胞，借助热激处理增大细胞膜通透性，促使外源重组DNA进入宿主细胞；经无抗LB液体培养基复苏培养，诱导载体携带的抗性标记基因表达，涂布抗性固体平板完成转化子筛选，剔除未摄取质粒的空白菌体。
+        
+        \item 转化原理
+        \par 低温冰浴条件下，质粒DNA可吸附在感受态细胞膜表面；$42\degC$ 短时热激会改变细胞膜磷脂双分子层通透性，形成瞬时孔洞，外源重组质粒进入胞内；复苏阶段恢复细胞正常生理活性，同时表达抗生素抗性基因，仅成功摄取质粒的菌株可在含对应抗生素的平板上存活。
+        
+        \item 操作步骤
+        \begin{enumerate}
+            \item 从 $-80\degC$ 超低温冰箱取出$\mathrm{DH5}\alpha$感受态细胞，置于冰上缓慢解冻 $5\sim10\,\mathrm{min}$，全程低温防止感受态细胞失活；
+            
+            \item 无菌超净工作台中，取 $50\uL$ 感受态细胞与 $5\uL$ 连接产物混合于 $1.5\,\mathrm{mL}$ 离心管，轻弹管壁温和混匀，冰浴静置 $20\,\mathrm{min}$，促进质粒吸附于细胞膜；
+            
+            \item 将离心管置于 $42\degC$ 干式恒温器热激 $90\,\mathrm{sec}$，热激完成后立即放回冰浴静置 $3\,\mathrm{min}$ 稳定细胞；
+            
+            \item 向体系加入 $0.5\,\mathrm{mL}$ 不含抗生素的LB液体培养基，$37\degC$、$220\,\mathrm{rpm}$ 振荡培养 $45\,\mathrm{min}$，完成菌体复苏并诱导抗性基因表达；
+            
+            \item 取 $100\sim300\uL$ 复苏菌液均匀涂布于含对应抗生素的LB固体平板，$37\degC$ 倒置培养过夜，所得单菌落用于后续菌落PCR验证。
+        \end{enumerate}
+\end{enumerate}
+
+%zhili
+\end{enumerate}
+
+\subsubsection{菌落PCR验证}
+\begin{enumerate}
+    \item 操作目的
+    \par 连接转化操作后得到的菌落主要有以下几种：
+    \begin{enumerate}
+        \item 未导入质粒的菌落
+        \par 未导入质粒的菌株理论上不含抗性基因，应当无法存活，当然也可能因为各种原因未被筛去。
+        \item 导入空载质粒的菌落
+        \par 载体质粒经酶切线性化后可能自连，不结合目标片段就重新环化，转化后仍携带抗性基因，能在抗性平板上正常生长。
+        \item 成功导入目标基因的菌落
+    \end{enumerate}
+    \par 显然只有第三种菌落符合实验预期，为了排除其余假阳性菌落，就需要进行菌落PCR，即通过以单菌落菌体为模板，扩增目标基因片段，再通过观察琼脂凝胶电泳图即可确定菌株是否含有目标片段。
+    
+    \item 操作步骤
+    \begin{enumerate}
+        \item 配置菌落PCR体系
+        \begin{table}[H]
+        \centering
+        \begin{tabular}{lc}
+            \toprule
+            反应组分 & 使用体积 \\
+            \midrule
+            2 × T5 Master Mix & $50\uL$ \\
+            引物F（$10\uM$） & $2\uL$ \\
+            引物R（$10\uM$） & $2\uL$ \\
+            无菌$\mathrm{dH_2O}$ & $42\uL$ \\
+            总体积 & $100\uL$ \\
+            \bottomrule
+        \end{tabular}
+        \caption{菌落PCR反应体系（总体系$100\uL$）}
+        \end{table}
+
+        \item 保留菌株：用无菌枪头挑取单菌落，先在对应编号的LB液体培养基中沾取留种，再将枪头放入PCR反应体系中吹打混匀作为模板。
+        \item 按照对应PCR程序扩增
+        \begin{table}[H]
+        \centering
+        \begin{tabular}{l l c}
+            \toprule
+             温度 & 时间 & 循环数 \\
+            \midrule
+            $98\degC$ & $2\,\mathrm{min}$ & $1$ cycle\\
+            $98\degC$ & $20\,\mathrm{sec}$ &  \\
+            $\mathrm{Tm}\degC$ & $30\,\mathrm{sec}$ &  \\
+            $72\degC$ & $2.5\,\mathrm{min}$ & $\xrightarrow{\quad} 30$ cycle \\
+            $72\degC$ & $5\,\mathrm{min}$ & $1$ cycle\\
+            $4\degC$ & $\infty$ & — \\
+            \bottomrule
+        \end{tabular}
+        \caption{菌落PCR扩增程序}
+        \end{table}
+        
+        \item 琼脂糖凝胶电泳检测扩增产物，凝胶成像观察条带
+    \end{enumerate}
+\end{enumerate}
+
+
+\subsubsection{质粒提取}
+\begin{enumerate}
+    \item 操作目的
+    \par 经菌落PCR筛选出的阳性大肠杆菌菌落中，除含有插入三萜环化酶基因的重组质粒外，还混杂菌体蛋白、基因组DNA、RNA及培养基盐分等杂质。通过柱式质粒提取纯化，去除各类干扰杂质，获得完整、高纯度的重组质粒，为后续重组质粒酶切验证、基因测序以及米曲霉转染实验提供合格模板。
+    
+    \item 提取原理
+    \par 本实验采用碱裂解法配合硅胶吸附柱纯化质粒，依靠三种功能不同的缓冲液分步实现菌体裂解、杂质沉淀与质粒分离。Buffer P1为菌体重悬缓冲液，内含RNase A，能够预先降解菌体内部大量RNA，避免RNA与质粒共吸附造成污染，同时提供稳定低盐环境，使沉淀菌体均匀分散，为后续裂解做准备；Buffer P2是碱性裂解液，包含NaOH与SDS，NaOH可破坏细胞膜结构、解开DNA双链，SDS能溶解膜蛋白、变性胞内蛋白，温和裂解细胞并释放质粒DNA与基因组DNA，轻柔混匀可防止基因组DNA断裂为小片段混入质粒；Buffer P3为酸性中和沉淀液，体系内的醋酸钾可中和Buffer P2的强碱，使DNA双链重新复性，线性大分子基因组DNA、变性蛋白会相互缠绕形成不溶性复合物发生沉淀，而环状小分子质粒DNA结构稳定，可稳定留存于上清液中。后续上清经硅胶吸附柱处理，高盐条件下质粒特异性结合硅胶膜，洗涤液去除盐分与蛋白残留，最后使用无菌水洗脱得到纯化重组质粒。
+    
+    \item 操作步骤
+    \begin{enumerate}
+        \item 挑取菌落PCR验证疑似重组质粒构建成功的单克隆菌落，接种至$5\,\mathrm{mL}$含对应抗性抗生素的LB液体培养基，置于恒温振荡培养箱，$37\degC$、$220\,\mathrm{rpm}$振荡培养$16\sim18\,\mathrm{h}$。
+        
+        \item 若为全新试剂盒，需提前向Buffer P1中添加RNase A，向Wash Solution中补充无水乙醇，混匀备用。
+        
+        \item 取$5\,\mathrm{mL}$过夜培养菌液，$8000\,\mathrm{g}$离心$2\,\mathrm{min}$，彻底弃去上层LB培养基。
+        
+        \item 向菌体沉淀中加入$250\uL$ Buffer P1，充分吹打涡旋至菌体完全悬浮，无肉眼可见团块。
+        
+        \item 加入$250\uL$ Buffer P2，立刻温和颠倒离心管10次充分混匀，室温静置$2\,\mathrm{min}$完成细胞裂解。
+        
+        \item 加入$350\uL$ Buffer P3，快速轻柔颠倒离心管10次混匀，中和体系碱性并沉淀蛋白与基因组DNA。
+        
+        \item $12000\,\mathrm{g}$离心$10\,\mathrm{min}$，小心吸取全部上清液转移至Spin Column吸附柱；$8000\,\mathrm{g}$离心$30\,\mathrm{sec}$，倒掉收集管废液。
+        
+        \item 向吸附柱添加$500\uL$ Wash Solution，$9000\,\mathrm{g}$离心$30\,\mathrm{sec}$，弃废液；重复该洗涤操作共两次。
+        
+        \item 打开吸附柱管盖，$12000\,\mathrm{g}$空柱离心$1\,\mathrm{min}$，彻底除去柱内残留乙醇。
+        
+        \item 将吸附柱转移至全新无菌$1.5\,\mathrm{mL}$离心管，在硅胶膜中央滴加$30\uL$无菌$\mathrm{dH_2O}$，室温静置$2\,\mathrm{min}$；$10000\,\mathrm{g}$离心$1\,\mathrm{min}$洗脱质粒，收集管内液体即为纯化重组质粒。标记后取样送测序，测序序列比对无误的质粒置于$-20\degC$避光长期保存备用。
+    \end{enumerate}
+\end{enumerate}
+
+
+
+\subsubsection{酶切验证}
+\begin{enumerate}
+    \item 操作目的
+    \par 提取得到的重组质粒中可能存在未插入目的片段的空载质粒、自连载体等假阳性样品。通过限制性内切酶双酶切处理重组质粒，根据电泳条带大小判断是否成功插入三萜环化酶目的基因，筛选序列正确的重组质粒，为后续米曲霉转染提供可靠载体。
+    
+    \item 酶切原理
+    \par 借助SnapGene软件分析重组质粒序列，筛选两种限制性内切酶，将环状重组质粒线性切割。将实拍凝胶电泳条带的分子量、数量与SnapGene软件导出的模拟酶切图谱比对，可直观判断目的片段是否正确插入、片段大小是否符合理论预期，区分阳性重组质粒与空载假阳性质粒。
+    
+    \item 操作步骤
+    \begin{enumerate}
+        \item 配制酶切反应体系
+        \begin{table}[H]
+        \centering
+            \begin{tabular}{l l}
+            \toprule
+            酶切反应组分 & 使用体积 \\
+            \midrule
+            10 × FD Green buffer & $1\uL$ \\
+            限制性内切酶 A & $0.5\uL$ \\
+            限制性内切酶 B & $0.5\uL$ \\
+            重组质粒（$\leq 500\ug$） & $X\uL$ \\
+            $\mathrm{dH_2O}$ & $Y\uL$ \\
+            \bottomrule
+            总体积 & $10\uL$ \\
+            \bottomrule
+        \end{tabular}
+        \caption{重组质粒双酶切验证反应体系}
+        \end{table}
+        \par 按体系依次加入各试剂，轻弹管壁混匀，瞬时离心收集管壁液体。
+        \item 恒温酶切
+        \par 将反应体系置于$37\degC$恒温环境孵育$2\,\mathrm{h}$，充分完成质粒双酶切。
+        \item 琼脂糖凝胶电泳检测
+        \par 配制$1\%$琼脂糖凝胶，取全部酶切产物直接上样电泳，电泳、凝胶成像操作同前文DNA琼脂糖凝胶电泳步骤。
+        \item 结果判定与质粒留存
+        \par 凝胶成像系统观察电泳条带，若同时出现载体条带与目的基因条带，则判定为阳性重组质粒；仅单一条带则为空载假阳性。筛选合格质粒分装，于$-20\degC$避光保存备用。
+    \end{enumerate}
+\end{enumerate}
+
+
+\subsection{异源表达菌株的构建}
+\subsubsection{原生质体的制备}
+\begin{enumerate}
+    \item 操作目的
+    \par 米曲霉NSAR1菌丝细胞壁致密，外源重组质粒难以穿透细胞屏障。采用Yatalase复合酶降解菌丝细胞壁，获得裸露原生质体；原生质体可在PEG介导下高效摄取外源质粒，作为米曲霉异源转化的受体细胞。
+    \item 制备原理
+    \par TF solution 0为基础缓冲液，稳定体系pH 5.5；TF solution 1含Yatalase细胞壁降解酶与硫酸铵，可分解米曲霉多糖细胞壁，同时提供基础渗透压保护新生原生质体；TF solution 2以山梨醇、氯化钙构建稳定渗透压体系，避免原生质体吸水破裂，钙离子辅助质粒吸附细胞膜；经菌丝扩培、酶解、过滤、梯度洗涤后，得到高活性原生质体悬液用于转染。
+    \item 操作步骤
+    \begin{enumerate}
+        \item 第一天：孢子预培养
+        \par 吸取$100\,\mu\text{L}$ 20\%甘油保存的米曲霉NSAR1孢子悬液，接入装有$10\,\mathrm{mL}$ DPY培养基的无菌$50\,\mathrm{mL}$试管；$30\degC$、$150\,\mathrm{rpm}$振荡培养$1\sim2\,\mathrm{d}$，建议晚间启动培养。
+
+        \item 第二天：器具与试剂预处理
+        \begin{enumerate}
+            \item 对移液枪头、竹签、自制脱脂棉过滤器、15 mL/50 mL离心管全部湿热高压灭菌备用；
+            \item 配制TF solution 0、TF solution 2、TF solution 3及M系列筛选培养基，暂不配制TF solution 1酶解液。
+        \end{enumerate}
+
+        \item 第三天：菌丝扩大培养
+        \par 取$10\,\mathrm{mL}$第一天制备的孢子预培养液，接入装有$100\,\mathrm{mL}$ DPY培养基的无菌锥形瓶，充分混匀；$30\degC$、$120\sim150\,\mathrm{rpm}$振荡培养$24\,\mathrm{h}$，获得足量新鲜菌丝。
+
+        \item 第四天：原生质体酶解制备
+        \begin{enumerate}
+            \item 配制无菌TF solution 1酶解液
+            \par 取无菌$15\,\mathrm{mL}$离心管，加入$0.1\,\mathrm{g}$ Yatalase酶粉、$0.79\,\mathrm{g}\ (\mathrm{NH_4})_2\mathrm{SO_4}$，添加TF solution 0定容至$10\,\mathrm{mL}$；轻柔颠倒溶解，避免产生大量气泡；使用$0.22\,\mu\mathrm{m}$无菌滤膜过滤除菌，滤液收集至无菌$50\,\mathrm{mL}$离心管。
+
+            \item 收集菌丝菌体
+            \par 取约$15\,\mathrm{mL}$第三天培养完成的菌丝菌液，采用灭菌注射器脱脂棉过滤器负压过滤，充分压干菌丝水分；无菌药勺刮取滤膜上全部菌丝，转移至装有TF solution 1酶液的$50\,\mathrm{mL}$离心管中。
+
+            \item 恒温细胞壁酶解
+            \par 将装有菌丝与酶液的离心管置于$30\degC$恒温振荡培养箱，低速振荡酶解$1\sim2\,\mathrm{h}$，直至体系上清浑浊、呈现淡红色，代表菌丝细胞壁充分降解，原生质体大量释放。
+        \end{enumerate}
+    \end{enumerate}
+\end{enumerate}
+
+
+
+\subsubsection{米曲霉转染}
+\begin{enumerate}
+    \item 操作目的
+    \par 将携带新型三萜环化酶基因的重组质粒导入米曲霉NSAR1原生质体内；依托菌株营养缺陷筛选标记与配套M筛选培养基，稳定获得可表达目标酶的米曲霉转化菌株。
+    \item 转染原理
+    \par 经酶解得到的原生质体无细胞壁屏障，TF solution 2内山梨醇维持原生质渗透压、钙离子提升细胞膜对质粒的吸附能力；TF solution 3中的高浓度PEG4000可改变细胞膜通透性，促使外源重组质粒进入胞内；原生质体涂布于含山梨醇的再生筛选平板后重新合成细胞壁，再通过连续传代去除渗透压保护剂，获得遗传稳定的米曲霉转化子。由于NSAR1无法自主合成精氨酸，搭配对应筛选培养基可淘汰未摄取质粒的野生原生质体。
+    \item 操作步骤
+    \begin{enumerate}
+        \item 完成细胞壁酶解的离心管从$30\degC$培养箱取出，采用灭菌脱脂棉注射器过滤器过滤原生质体悬液；过滤前取少量上清用于显微镜计数，若滤膜堵塞可用无菌竹签轻挑棉花表层，禁止强力挤压避免原生质破损，滤液收集至无菌$50\,\mathrm{mL}$试管。
+        \item 向滤液中加入等体积TF solution 2（$10\,\mathrm{mL}$），轻柔颠倒混匀；采用水平转子离心机，$4\degC$、$1500\,\mathrm{rpm}$离心$10\,\mathrm{min}$，弃上清；加入$5\,\mathrm{mL}$ TF solution 2重悬沉淀，重复离心洗涤一次，最后加入$5\,\mathrm{mL}$ TF solution 2轻柔颠倒混匀，根据计数结果调整原生质体浓度至$1\times10^{7}\ \text{个}\cdot\mathrm{mL^{-1}}$。
+        \item 用$1000\,\mu\text{L}$无菌枪吸取$200\,\mu\text{L}$原生质悬液加入无菌$15\,\mathrm{mL}$离心管；添加$10\,\mu\text{L}$浓度为$1\,\mathrm{g\cdot L^{-1}}$的重组质粒（质粒总含量$10\,\mu\text{g}$），轻弹管壁温和混匀，冰上静置$30\,\mathrm{min}$；孵育期间将M上层筛选琼脂培养基微波炉融化，置于$50\degC$水浴恒温保温备用。
+        \item 分三次向原生质体质粒混合液加入TF solution 3，依次添加$250\,\mu\text{L}$、$250\,\mu\text{L}$、$850\,\mu\text{L}$，每次加液后使用$1000\,\mu\text{L}$枪轻柔吹打混匀；室温静置$20\,\mathrm{min}$完成质粒内化。
+        \item 加入$5\,\mathrm{mL}$ TF solution 2，颠倒试管充分混匀；$4\degC$、$1500\,\mathrm{rpm}$离心$10\,\mathrm{min}$，彻底弃上清；加入$200\,\mu\text{L}$ TF solution 2，$1\,\mathrm{mL}$枪缓慢吹打重悬原生质体沉淀。
+        \item 将重悬后的原生质体悬液滴加至M下层固体筛选平板中央，快速向平板四周倒入$5\,\mathrm{mL}$预热至$50\degC$的M上层软琼脂，轻柔晃动平板充分混匀；平板静置至表面完全干燥，Parafilm密封封口，倒置$30\degC$恒温培养$3\sim7\,\mathrm{d}$，直至单转化菌落长出。
+        \item 挑取平板上长出的单转化菌落，转接至不含山梨醇的M筛选培养基连续传代$1\sim3$次，逐步去除渗透压保护剂，获得遗传稳定的米曲霉工程菌株，用于后续发酵实验。
+    \end{enumerate}
+\end{enumerate}
+
+
+\subsection{发酵培养及提取分离}
+\subsubsection{发酵培养}
+
+将改造后的米曲霉接种在固体培养平板上，$28\degC$恒温培养
+刮取平板上新鲜孢子，放入50ml无菌离心管，$28\degC$恒温培养
+按照10倍体积比例，将种子液依次接入装有CD-starch发酵培养基的500 ml锥形瓶（100 ml培养基、10 ml种子液）、2 L锥形瓶（1 L培养基、100 ml种子液）
+将培养基放入恒温振荡器恒定28 ℃培养（500 ml锥形瓶 220 rpm 培养、2 L锥形瓶 130 rpm培养），培养7 d，期间每天观察菌体生长情况，记录菌体颜色、气味、沉淀物等变化。\cite{李刚2022米曲霉}
+
+\subsubsection{发酵产物的提取分析}
+\begin{enumerate}
+    \item 操作目的
+    \par 米曲霉发酵培养液中含有大量的菌体、培养基成分及代谢产物。为了获得目标三萜类化合物，需要通过提取、分离和纯化等步骤去除杂质,得到高纯度发酵产物。
+
+    \item 提取原理
+    \par 通过有机溶剂萃取发酵液中的目标产物，利用不同溶剂的极性差异，将目标化合物从水相转移到有机相中。随后，通过旋转蒸发去除有机溶剂，得到浓缩的产物。最后，采用柱层析或其他纯化方法进一步分离和纯化目标化合物，以获得高纯度的发酵产物。
+
+    \item 操作步骤
+    \begin{enumerate}
+        \item 将发酵培养液通过过滤或离心除去培养液，得到菌体。
+        \item 将菌体加入无水乙醇中，充分振荡或搅拌，使用超声波，使细胞破碎，释放胞内代谢产物。
+        \item 将收集的有机相通过旋转蒸发器去除溶剂，得到浓缩的粗产物。
+        \item 加入乙酸乙酯，进行萃取，分离目标产物。
+     \end{enumerate}
+\end{enumerate}
+
+\subsubsection{产物分离与纯化}
+\begin{enumerate}
+    \item 操作目的
+    \par 为了获得高纯度的目标三萜类化合物，需要对提取的粗产物进行进一步的分离和纯化。
+
+    \item 分离原理
+    \par 通过气相色谱、硅胶柱色谱，根据目标化合物的极性、分子量和其他理化性质的差异，将目标化合物与杂质分离。通过选择适当的流动相和固定相，可以有效地分离出高纯度的目标产物。
+
+    \item 操作步骤
+    \begin{enumerate}
+        \item 气相色谱分析：将提取的粗产物溶解在适当的溶剂中，注入气相色谱仪进行分析，确定目标化合物的保留时间和峰面积。
+        \item 硅胶柱色谱：将粗产物上样到硅胶柱上，根据气相色谱分析结果，使用环己烷进行洗脱。
+    \end{enumerate}
+\end{enumerate}
+
+
+% 3 实验结果
+\section{实验结果}
+\subsection{扩增基因、线性化载体质粒及胶回收}
+
+
+\subsection{连接、转化及克隆PCR验证}
+
+\subsection{提取重组质粒及酶切验证}
+
+\subsection{米曲霉转染}
+
+
+\subsection{米曲霉种子液的培养}
+
+
+\subsection{米曲霉发酵产物的提取分离}
+
+
+\subsection{发酵产物气质分析}
+
+
+% 参考文献
+
+\bibliographystyle{plain}
+\bibliography{ref}
+
+\end{document}

@@ -1,0 +1,9 @@
+# LaTeX ignore模板，直接保存为 .gitignore
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+_build/
