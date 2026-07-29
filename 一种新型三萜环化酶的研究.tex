@@ -51,6 +51,11 @@
 \titleformat{\subsection}{\heiti\large}{\thesubsection\quad}{0em}{}
 \titleformat{\subsubsection}{\heiti}{\thesubsubsection\quad}{0em}{}
 
+
+% 页面垂直对齐：raggedbottom
+% 取消页面强制撑满，允许空白全部沉到页面底部，杜绝页面中间拉伸文本制造空隙
+\raggedbottom
+
 % ===== 列表全局设置：条目之间1倍行距，消除额外间距 =====
 \setlist[enumerate]{
     itemsep=0pt,    % item之间额外间距清零
@@ -94,7 +99,7 @@
 
 \par\noindent{\zihao{3}\heiti 摘要}\par\vspace{0.5em}
 
-三萜环化酶是三萜生物合成的关键限速酶，传统三萜制备方式存在诸多工业化瓶颈。本研究通过基因组挖掘筛选6091、0365、0019三个新型真菌三萜环化酶基因，借助同源重组技术构建重组表达质粒，以米曲霉 NSAR1 为底盘细胞完成原生质体转化，构建异源表达工程菌株；经摇瓶发酵、有机溶剂萃取与气相色谱分析发酵产物。进化树分析显示该酶区别于已知功能真菌三萜环化酶，具备合成新型三萜骨架的潜力。
+\zihao{5}\songti 三萜环化酶是三萜生物合成的关键限速酶，传统三萜制备方式存在诸多工业化瓶颈。本研究通过基因组挖掘筛选6091、0365、0019三个新型真菌三萜环化酶基因，借助同源重组技术构建重组表达质粒，以米曲霉 NSAR1 为底盘细胞完成原生质体转化，构建异源表达工程菌株；经摇瓶发酵、有机溶剂萃取与气相色谱分析发酵产物。进化树分析显示该酶区别于已知功能真菌三萜环化酶，具备合成新型三萜骨架的潜力。
 
 
 % 关键词
@@ -149,7 +154,7 @@
 \begin{enumerate}
     \item DPY培养基
     \par 使用 RO 纯水溶解，溶解后无需调节 pH，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用，配方见表 1。
-    \begin{table}[!htb]
+    \begin{table}[H]
         \centering
         \begin{tabular}{lc}
             \toprule
@@ -167,7 +172,7 @@
 
     \item CD-starch 发酵培养基
     \par 使用 RO 纯水溶解，溶解后用盐酸或氢氧化钠溶液调节 pH 至 $5.5$，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用，配方见表 2。
-    \begin{table}[!htb]
+    \begin{table}[H]
         \centering
         \begin{tabular}{lc}
             \toprule
@@ -209,7 +214,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
         \item 操作步骤
             \begin{enumerate}
                 \item 配置PCR反应体系（见表 3）
-                \begin{table}[!htb]
+                \begin{table}[H]
                 \centering
                     \begin{tabular}{l l l}
                     \toprule
@@ -227,7 +232,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
                 \end{table}
 
                 \item 设定PCR反应程序（见表 4）
-                \begin{table}[!htb]
+                \begin{table}[H]
                     \centering
                     \begin{tabular}{l l r}
                         \toprule
@@ -307,7 +312,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
         \item 操作步骤
         \begin{enumerate}
             \item 配制酶切反应体系（见表 5）
-            \begin{table}[!htb]
+            \begin{table}[H]
             \centering
                 \begin{tabular}{l l}
                 \toprule
@@ -340,7 +345,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
         \item 操作步骤
         \begin{enumerate}
             \item 配置反应体系（见表 6）
-            \begin{table}[!htb]
+            \begin{table}[H]
             \centering
             \begin{tabular}{l l}
                 \toprule
@@ -402,7 +407,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     \item 操作步骤
     \begin{enumerate}
         \item 配置菌落PCR体系（见表 7 ）
-        \begin{table}[!htb]
+        \begin{table}[H]
         \centering
         \begin{tabular}{lc}
             \toprule
@@ -420,7 +425,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
 
         \item 保留菌株：用无菌枪头挑取单菌落，先在对应编号的LB液体培养基中沾取留种，再将枪头放入PCR反应体系中吹打混匀作为模板。
         \item 按照对应PCR程序扩增（见表 8）
-        \begin{table}[!htb]
+        \begin{table}[H]
         \centering
         \begin{tabular}{l l c}
             \toprule
@@ -487,7 +492,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     \item 操作步骤
     \begin{enumerate}
         \item 配制酶切反应体系（见表 9）
-        \begin{table}[!htb]
+        \begin{table}[H]
         \centering
             \begin{tabular}{l l}
             \toprule
@@ -610,7 +615,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     \end{enumerate}
 \end{enumerate}
 
-\newpage
+% \newpage
 % 3 实验结果
 \section{实验结果}
 \subsection{扩增基因、线性化载体质粒及胶回收}
@@ -622,7 +627,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{jhs.png}
+    \includegraphics[width=0.45\textwidth]{jhs.png}
     \caption{进化树分析}
 \end{figure}
 
