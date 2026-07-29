@@ -1,13 +1,23 @@
 %!TEX program = pdflatex -> bibtex -> pdflatex*2
-\documentclass{ctexart}
+\documentclass[twoside]{ctexart}
 
 % 页面边距
-\usepackage[margin=1in]{geometry}
+\usepackage[left=2.2cm, right=2.2cm, top=2.5cm, bottom=2.5cm]{geometry}
+
 
 % 基础宏包=========================
-\usepackage{float,amsmath,amssymb,booktabs,enumitem,verbatim,multirow,graphicx}
+\usepackage{float,amsmath,amssymb,booktabs,enumitem,verbatim,multirow,graphicx,caption}
 \usepackage{titlesec}
 \usepackage{endnotes} % 尾注支持
+
+\usepackage{titling}
+% \setlength{\droptitle}{-100pt}  % 控制标题距离页面顶部，负值上移，按需修改
+% 设置论文标题：三号、黑体、居中
+\pretitle{%
+  \begin{center}
+  \zihao{3}\heiti
+}
+\posttitle{\par\end{center}\vskip 1em}
 
 % 图表支持=========================
 \usepackage{graphicx}    % 插图必备
@@ -15,10 +25,39 @@
 % 可选：统一图片文件夹路径（推荐！）
 \graphicspath{{img/}} 
 
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+% 页码：奇数页右，偶数页左（双面外侧）
+\fancyfoot[RO,LE]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 重定义plain页面样式，保证标题页、章节起始页页码格式一致
+\makeatletter
+\renewcommand{\ps@plain}{%
+    \let\@mkboth\@gobbletwo
+    \fancyhf{}
+    \fancyfoot[RO,LE]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+\makeatother
+
+
 %标题格式 ==========
 \titleformat{\section}{\heiti\Large}{\thesection\quad}{0em}{}
 \titleformat{\subsection}{\heiti\large}{\thesubsection\quad}{0em}{}
 \titleformat{\subsubsection}{\heiti}{\thesubsubsection\quad}{0em}{}
+
+% ===== 列表全局设置：条目之间1倍行距，消除额外间距 =====
+\setlist[enumerate]{
+    itemsep=0pt,    % item之间额外间距清零
+    parsep=0pt,     % 同一个item内部分段间距清零
+    topsep=0pt,     % 列表与前后正文保留少量间隔，可改成0pt
+    partopsep=0pt
+}
 
 % ========== 物理单位快捷命令 ==========
 \newcommand{\uL}{\,\mu\mathrm{L}}
@@ -43,22 +82,26 @@
 
 % 标题与作者信息
 \title{一种新型三萜环化酶的研究}
-\author{肖博文 \quad JN007 中药及天然药物科学领域 \quad 广州市第五中学 \\
+\author{
+\begin{tabular}{l}
+肖博文 \quad JN007 中药及天然药物科学领域 \quad 广州市第五中学 \\
 叶芷宁\quad JN007 中药及天然药物科学领域 \quad  广州市真光中学 \\
 丁杰豪 \quad JN007 中药及天然药物科学领域 \quad 广州市海珠外国语实验中学
+\end{tabular}
 }
 \date{}
 \maketitle
 
-% 摘要
-\begin{abstract}
-三萜环化酶是三萜生物合成的关键限速酶，传统三萜制备方式存在诸多工业化瓶颈。本研究通过基因组挖掘筛选得到新型真菌三萜环化酶基因，借助同源重组技术构建重组表达质粒，以米曲霉 NSAR1 为底盘细胞完成原生质体转化，构建异源表达工程菌株；经摇瓶发酵、有机溶剂萃取与气相色谱分析发酵产物。进化树分析显示该酶区别于已知功能真菌三萜环化酶，具备合成新型三萜骨架的潜力。
-\end{abstract}
+\par\noindent{\zihao{3}\heiti 摘要}\par\vspace{0.5em}
+
+三萜环化酶是三萜生物合成的关键限速酶，传统三萜制备方式存在诸多工业化瓶颈。本研究通过基因组挖掘筛选6091、0365、0019三个新型真菌三萜环化酶基因，借助同源重组技术构建重组表达质粒，以米曲霉 NSAR1 为底盘细胞完成原生质体转化，构建异源表达工程菌株；经摇瓶发酵、有机溶剂萃取与气相色谱分析发酵产物。进化树分析显示该酶区别于已知功能真菌三萜环化酶，具备合成新型三萜骨架的潜力。
+
 
 % 关键词
-\textbf{关键词：}三萜环化酶；基因组挖掘；米曲霉；异源表达；天然产物
+\par\noindent{\zihao{5}\heiti 关键字：}三萜环化酶；基因组挖掘；米曲霉；异源表达；天然产物
 
 % 目录
+\newpage
 \tableofcontents
 
 % 1 绪论
@@ -98,15 +141,15 @@
 \section{材料与方法}
 \subsection{材料}
 \subsubsection{菌株与载体}
-本研究构建含新型三萜环化酶基因的米曲霉转染菌株，以pUC19衍生质粒为骨架载体，将三萜合成沉默基因导入野生米曲霉NSAR1（精氨酸营养缺陷型），获得目标菌株。$\mathrm{DH5\alpha}$大肠杆菌感受态细胞为本实验室保存。
+本研究构建三种分别含新型三萜环化酶基因6091、0365、0019的米曲霉转染菌株，以pUC19衍生质粒为骨架载体，将三萜合成沉默基因导入野生米曲霉NSAR1（精氨酸营养缺陷型），获得目标菌株。$\mathrm{DH5\alpha}$大肠杆菌感受态细胞为本实验室保存。
 
 \subsubsection{培养基}
 实验统一使用 RO 纯水配制所有培养基，配制完成后 $121\degC$ 高压蒸汽灭菌 $30\,\mathrm{min}$，冷却至室温备用，分为两种专用培养基：
 
 \begin{enumerate}
     \item DPY培养基
-    \par 使用 RO 纯水溶解，溶解后无需调节 pH，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用。
-    \begin{table}[H]
+    \par 使用 RO 纯水溶解，溶解后无需调节 pH，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用，配方见表 1。
+    \begin{table}[!htb]
         \centering
         \begin{tabular}{lc}
             \toprule
@@ -123,8 +166,8 @@
     \end{table}
 
     \item CD-starch 发酵培养基
-    \par 使用 RO 纯水溶解，溶解后用盐酸或氢氧化钠溶液调节 pH 至 $5.5$，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用。
-    \begin{table}[H]
+    \par 使用 RO 纯水溶解，溶解后用盐酸或氢氧化钠溶液调节 pH 至 $5.5$，用高压灭菌锅在 $121\degC$ 下灭菌 $30\,\mathrm{min}$，冷却至室温备用，配方见表 2。
+    \begin{table}[!htb]
         \centering
         \begin{tabular}{lc}
             \toprule
@@ -165,8 +208,8 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
         
         \item 操作步骤
             \begin{enumerate}
-                \item 配置PCR反应体系
-                \begin{table}[H]
+                \item 配置PCR反应体系（见表 3）
+                \begin{table}[!htb]
                 \centering
                     \begin{tabular}{l l l}
                     \toprule
@@ -183,8 +226,8 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
                 \caption{PCR反应体系配制}
                 \end{table}
 
-                \item 设定PCR反应程序
-                \begin{table}[H]
+                \item 设定PCR反应程序（见表 4）
+                \begin{table}[!htb]
                     \centering
                     \begin{tabular}{l l r}
                         \toprule
@@ -263,8 +306,8 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
         
         \item 操作步骤
         \begin{enumerate}
-            \item 配制酶切反应体系
-            \begin{table}[H]
+            \item 配制酶切反应体系（见表 5）
+            \begin{table}[!htb]
             \centering
                 \begin{tabular}{l l}
                 \toprule
@@ -296,8 +339,8 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
 
         \item 操作步骤
         \begin{enumerate}
-            \item 配置反应体系
-            \begin{table}[H]
+            \item 配置反应体系（见表 6）
+            \begin{table}[!htb]
             \centering
             \begin{tabular}{l l}
                 \toprule
@@ -358,8 +401,8 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     
     \item 操作步骤
     \begin{enumerate}
-        \item 配置菌落PCR体系
-        \begin{table}[H]
+        \item 配置菌落PCR体系（见表 7 ）
+        \begin{table}[!htb]
         \centering
         \begin{tabular}{lc}
             \toprule
@@ -372,12 +415,12 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
             总体积 & $100\uL$ \\
             \bottomrule
         \end{tabular}
-        \caption{菌落PCR反应体系（总体系$100\uL$）}
+        \caption{菌落PCR反应体系}
         \end{table}
 
         \item 保留菌株：用无菌枪头挑取单菌落，先在对应编号的LB液体培养基中沾取留种，再将枪头放入PCR反应体系中吹打混匀作为模板。
-        \item 按照对应PCR程序扩增
-        \begin{table}[H]
+        \item 按照对应PCR程序扩增（见表 8）
+        \begin{table}[!htb]
         \centering
         \begin{tabular}{l l c}
             \toprule
@@ -443,8 +486,8 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     
     \item 操作步骤
     \begin{enumerate}
-        \item 配制酶切反应体系
-        \begin{table}[H]
+        \item 配制酶切反应体系（见表 9）
+        \begin{table}[!htb]
         \centering
             \begin{tabular}{l l}
             \toprule
@@ -455,7 +498,6 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
             限制性内切酶 B & $0.5\uL$ \\
             重组质粒（$\leq 500\ug$） & $X\uL$ \\
             $\mathrm{dH_2O}$ & $Y\uL$ \\
-            \bottomrule
             总体积 & $10\uL$ \\
             \bottomrule
         \end{tabular}
@@ -512,7 +554,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
 \subsubsection{米曲霉转染}
 \begin{enumerate}
     \item 操作目的
-    \par 将携带新型三萜环化酶基因的重组质粒导入米曲霉NSAR1原生质体内；依托菌株营养缺陷筛选标记与配套M筛选培养基，稳定获得可表达目标酶的米曲霉转化菌株。
+    \par 将携带新型三萜环化酶基因0365的重组质粒导入米曲霉NSAR1原生质体内；依托菌株营养缺陷筛选标记与配套M筛选培养基，稳定获得可表达目标酶的米曲霉转化菌株。
     \item 转染原理
     \par 经酶解得到的原生质体无细胞壁屏障，TF solution 2内山梨醇维持原生质渗透压、钙离子提升细胞膜对质粒的吸附能力；TF solution 3中的高浓度PEG4000可改变细胞膜通透性，促使外源重组质粒进入胞内；原生质体涂布于含山梨醇的再生筛选平板后重新合成细胞壁，再通过连续传代去除渗透压保护剂，获得遗传稳定的米曲霉转化子。由于NSAR1无法自主合成精氨酸，搭配对应筛选培养基可淘汰未摄取质粒的野生原生质体。
     \item 操作步骤
@@ -568,11 +610,11 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     \end{enumerate}
 \end{enumerate}
 
-
+\newpage
 % 3 实验结果
 \section{实验结果}
 \subsection{扩增基因、线性化载体质粒及胶回收}
-% \begin{figure}[H]
+% \begin{figure}[h]
 %     \centering
 %     \includegraphics[width=0.7\textwidth]{}
 %     \caption{}
@@ -639,17 +681,17 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
 \subsection{米曲霉种子液的培养}
 \begin{figure}[H]
 \centering
-\begin{subfigure}[b]{0.3\textwidth}
+\begin{subfigure}[b]{0.2\textwidth}
     \centering
     \includegraphics[width=\linewidth]{py1.jpg}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{0.3\textwidth}
+\begin{subfigure}[b]{0.2\textwidth}
     \centering
     \includegraphics[width=\linewidth]{py2.jpg}
 \end{subfigure}
 \hfill
-\begin{subfigure}[b]{0.3\textwidth}
+\begin{subfigure}[b]{0.2\textwidth}
     \centering
     \includegraphics[width=\linewidth]{py3.jpg}
 \end{subfigure}
@@ -674,6 +716,12 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
     \includegraphics[width=\linewidth]{jytq3.jpg}
 \end{subfigure}
 \caption{菌体过滤分离}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.25\textwidth]{cq.jpg}
+    \caption{发酵产物萃取}
 \end{figure}
 
 \subsection{发酵产物气质分析}
