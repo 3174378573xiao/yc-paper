@@ -2,10 +2,12 @@
 *.aux
 *.log
 *.out
-*.toc
 *.synctex.gz
 *.fls
 *.fdb_latexmk
 *.bbl
 *.blg
 _build/
+*.bcf
+*.run.xml
+*.toc

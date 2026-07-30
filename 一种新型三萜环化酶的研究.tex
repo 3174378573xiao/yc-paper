@@ -1,14 +1,17 @@
-%!TEX program = pdflatex -> bibtex -> pdflatex*2
+%！TEX program = xelatex -> biber -> xelatex*2
 \documentclass[twoside]{ctexart}
 
 % 页面边距
 \usepackage[left=2.2cm, right=2.2cm, top=2.5cm, bottom=2.5cm]{geometry}
 
-
 % 基础宏包=========================
 \usepackage{float,amsmath,amssymb,booktabs,enumitem,verbatim,multirow,graphicx,caption}
 \usepackage{titlesec}
 \usepackage{endnotes} % 尾注支持
+
+% 引用
+\usepackage[backend=biber,style=gb7714-2015]{biblatex}
+\addbibresource{ref.bib}
 
 \usepackage{titling}
 % \setlength{\droptitle}{-100pt}  % 控制标题距离页面顶部，负值上移，按需修改
@@ -99,7 +102,8 @@
 
 \par\noindent{\zihao{3}\heiti 摘要}\par\vspace{0.5em}
 
-\zihao{5}\songti 三萜环化酶是三萜生物合成的关键限速酶，传统三萜制备方式存在诸多工业化瓶颈。本研究通过基因组挖掘筛选6091、0365、0019三个新型真菌三萜环化酶基因，借助同源重组技术构建重组表达质粒，以米曲霉 NSAR1 为底盘细胞完成原生质体转化，构建异源表达工程菌株；经摇瓶发酵、有机溶剂萃取与气相色谱分析发酵产物。进化树分析显示该酶区别于已知功能真菌三萜环化酶，具备合成新型三萜骨架的潜力。
+\zihao{5}\songti 三萜环化酶是三萜生物合成的关键限速酶，传统三萜制备方式存在诸多工业化瓶颈。本研究通过基因组挖掘筛选来源于\textit{Coccidioides sp.} CMB-TN39F（g6091）、\textit{Fusarium oxysporum} f. sp. \textit{vasinfectum} BNCC226606（g0365）、\textit{Talaromyces pinophilus} BNCC189241（g0019）的3个新型真菌三萜环化酶基因，借助同源重组技术构建重组表达质粒，以米曲霉 NSAR1 为底盘细胞完成原生质体转化，构建异源表达工程菌株；经摇瓶发酵、有机溶剂萃取与气相色谱分析发酵产物。进化树分析显示该酶区别于已知功能真菌三萜环化酶，具备合成新型三萜骨架的潜力。
+
 
 
 % 关键词
@@ -140,13 +144,15 @@
 以米曲霉、酿酒酵母等安全模式微生物为底盘细胞，将基因组挖掘获得的新型三萜环化酶基因重构完整合成通路，可控发酵生产目标三萜。微生物增殖速度快、培养周期短，发酵工艺可标准化绿色生产，摆脱对珍稀药用植物等的依赖；近十年FDA获批多款天然/半合成药物均依托微生物生物合成途径解析与异源表达技术实现量产，印证该路线可行性与产业化潜力。当前已有研究在酵母中实现人参皂苷、$\beta$-香树素三萜从头合成，发酵产量具备放大生产条件\cite{李刚2022米曲霉}。
 
 \subsection{本研究意义}
-现有萜类基因组挖掘多集中于微生物、药用植物，而内生真菌大量沉默三萜合成基因簇仍有待开发。本实验筛选并克隆一种新型三萜环化酶基因，构建米曲霉异源表达工程菌株，系统完成载体构建、原生质体转化、发酵产物表征，可为新型三萜天然产物发掘、绿色微生物细胞工厂开发提供酶元件与实验支撑。
+本实验筛选并克隆来源于3种不同真菌的新型三萜环化酶基因（g6091：\textit{Coccidioides sp.} CMB-TN39F；g0365：\textit{Fusarium oxysporum} f. sp. \textit{vasinfectum} BNCC226606；g0019：\textit{Talaromyces pinophilus} BNCC189241），构建米曲霉异源表达工程菌株，系统完成载体构建、原生质体转化、发酵产物表征，可为新型三萜天然产物发掘、绿色微生物细胞工厂开发提供酶元件与实验支撑。
+
 
 % 2 材料与方法
 \section{材料与方法}
 \subsection{材料}
 \subsubsection{菌株与载体}
-本研究构建三种分别含新型三萜环化酶基因6091、0365、0019的米曲霉转染菌株，以pUC19衍生质粒为骨架载体，将三萜合成沉默基因导入野生米曲霉NSAR1（精氨酸营养缺陷型），获得目标菌株。$\mathrm{DH5\alpha}$大肠杆菌感受态细胞为本实验室保存。
+本研究构建3株分别携带新型真菌三萜环化酶基因g6091、g0365、g0019的米曲霉转化菌株。其中基因g6091来源于\textit{Coccidioides sp.} CMB-TN39F；g0365来源于\textit{Fusarium oxysporum} f. sp. \textit{vasinfectum} BNCC226606；g0019来源于\textit{Talaromyces pinophilus} BNCC189241。以pUC19衍生质粒为骨架载体，将三萜合成沉默基因导入野生米曲霉NSAR1（精氨酸营养缺陷型），获得目标菌株。$\mathrm{DH5\alpha}$大肠杆菌感受态细胞为本实验室保存。
+
 
 \subsubsection{培养基}
 实验统一使用 RO 纯水配制所有培养基，配制完成后 $121\degC$ 高压蒸汽灭菌 $30\,\mathrm{min}$，冷却至室温备用，分为两种专用培养基：
@@ -737,8 +743,7 @@ Phanta Flash高保真DNA聚合酶、T5 DNA聚合酶、限制性内切酶（EcoR 
 \end{figure}
 
 % 参考文献
+\printbibliography[heading=bibintoc,title={参考文献}]
 
-\bibliographystyle{unsrt}
-\bibliography{ref}
 
 \end{document}
